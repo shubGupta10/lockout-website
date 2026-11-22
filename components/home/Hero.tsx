@@ -36,6 +36,9 @@ export default function Hero() {
   const isDark = mounted && resolvedTheme === "dark";
   const imageFolder = isDark ? "heroDarkImages" : "heroWhiteImages";
   const imageSuffix = isDark ? "black" : "white";
+  const progressImageSrc = isDark
+    ? `/assets/heroDarkImages/Screenshot_progress_black.png`
+    : `/assets/heroWhiteImages/ScreenShot_progress_white.png`;
 
   return (
     <section className="w-full pt-28 sm:pt-32 md:pt-40 pb-0 border-b border-border bg-background overflow-hidden relative flex flex-col items-center">
@@ -141,7 +144,7 @@ export default function Hero() {
               style={{ x: desktopRightX, y: desktopY }}
             >
               <DeviceMockup
-                src={`/assets/${imageFolder}/Screenshot_progress_${imageSuffix}.png`}
+                src={progressImageSrc}
                 alt="Lockout Progress & Stats"
                 className="w-[240px] md:w-[280px] lg:w-[320px] aspect-[1/2.16]"
                 priority

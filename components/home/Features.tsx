@@ -18,6 +18,9 @@ export default function Features() {
   const isDark = mounted && resolvedTheme === "dark";
   const imageFolder = isDark ? "heroDarkImages" : "heroWhiteImages";
   const imageSuffix = isDark ? "black" : "white";
+  const progressImageSrc = isDark
+    ? `/assets/heroDarkImages/Screenshot_progress_black.png`
+    : `/assets/heroWhiteImages/ScreenShot_progress_white.png`;
 
   return (
     <section className="w-full bg-background border-b border-border py-24 sm:py-28 md:py-32 overflow-hidden relative">
@@ -194,11 +197,11 @@ export default function Features() {
                 <div className="w-full flex justify-center mt-10 sm:mt-12 lg:mt-16 -mb-px overflow-hidden">
                   <div className="w-full max-w-[240px] sm:max-w-[280px] lg:max-w-[300px] h-[400px] sm:h-[460px] lg:h-[500px]">
                     <DeviceLightbox
-                      src={`/assets/${imageFolder}/Screenshot_progress_${imageSuffix}.png`}
+                      src={progressImageSrc}
                       alt="Lockout Focus Progress & Streaks"
                     >
                       <DeviceMockup
-                        src={`/assets/${imageFolder}/Screenshot_progress_${imageSuffix}.png`}
+                        src={progressImageSrc}
                         alt="Lockout Focus Progress & Streaks"
                         className="w-full h-full"
                       />
