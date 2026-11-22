@@ -101,8 +101,8 @@ export default function Hero() {
               style={{ x: desktopLeftX, y: desktopY }}
             >
               <DeviceMockup
-                src={`/assets/${imageFolder}/Screenshot_apps_${imageSuffix}.png`}
-                alt="Lockout Global Block list"
+                src={`/assets/${imageFolder}/Screenshot_routines_${imageSuffix}.png`}
+                alt="Lockout Routines & Schedules"
                 className="w-[240px] md:w-[280px] lg:w-[320px] aspect-[1/2.16]"
                 priority
                 loading="eager"
@@ -141,8 +141,8 @@ export default function Hero() {
               style={{ x: desktopRightX, y: desktopY }}
             >
               <DeviceMockup
-                src={`/assets/${imageFolder}/Screenshot_timer_running_${imageSuffix}.png`}
-                alt="Lockout Active Focus Session"
+                src={`/assets/${imageFolder}/Screenshot_progress_${imageSuffix}.png`}
+                alt="Lockout Progress & Stats"
                 className="w-[240px] md:w-[280px] lg:w-[320px] aspect-[1/2.16]"
                 priority
                 loading="eager"
@@ -167,6 +167,7 @@ export default function Hero() {
               alt="Lockout App UI"
               className="w-full aspect-[1/2.16]"
               showBottomEdge={true}
+              imageClassName="w-full h-full object-fill"
               priority
               loading="eager"
             />

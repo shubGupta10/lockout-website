@@ -92,11 +92,11 @@ export default function Features() {
                 <div className="w-full flex justify-center mt-10 sm:mt-12 lg:mt-16 -mb-px overflow-hidden">
                   <div className="w-full max-w-[240px] sm:max-w-[280px] lg:max-w-[300px] h-[400px] sm:h-[460px] lg:h-[500px]">
                     <DeviceLightbox
-                      src={`/assets/${imageFolder}/Screenshot_timer_running_${imageSuffix}.png`}
+                      src={`/assets/${imageFolder}/Screenshot_initial_${imageSuffix}.png`}
                       alt="Lockout Deep Focus Countdown Timer"
                     >
                       <DeviceMockup
-                        src={`/assets/${imageFolder}/Screenshot_timer_running_${imageSuffix}.png`}
+                        src={`/assets/${imageFolder}/Screenshot_initial_${imageSuffix}.png`}
                         alt="Lockout Deep Focus Countdown Timer"
                         className="w-full h-full"
                       />

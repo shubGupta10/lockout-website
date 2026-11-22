@@ -68,7 +68,7 @@ export function DeviceLightbox({ children, src, alt }: DeviceLightboxProps) {
               alt={alt}
               className="w-full h-full"
               showBottomEdge={true}
-              imageClassName="object-cover"
+              imageClassName="w-full h-full object-fill"
             />
           </motion.div>
         </motion.div>
