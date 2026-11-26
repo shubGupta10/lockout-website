@@ -49,7 +49,7 @@ export default function Footer() {
           <div className="flex flex-col gap-3.5 col-span-2 sm:col-span-1">
             <h3 className="text-[11px] font-semibold text-foreground uppercase tracking-wider mb-2">Developer</h3>
             <a href={siteConfig.links.github} target="_blank" rel="noopener noreferrer" className="text-[15px] text-muted-foreground hover:text-foreground transition-colors w-fit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-sm py-1.5 sm:py-0">Source Code</a>
-            <a href="https://shubhamgupta.online" target="_blank" rel="noopener noreferrer" className="text-[15px] text-muted-foreground hover:text-foreground transition-colors w-fit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-sm py-1.5 sm:py-0">Contact Developer</a>
+            <a href="https://shubgupta.vercel.app" target="_blank" rel="noopener noreferrer" className="text-[15px] text-muted-foreground hover:text-foreground transition-colors w-fit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-sm py-1.5 sm:py-0">Contact Developer</a>
           </div>
         </div>
 
