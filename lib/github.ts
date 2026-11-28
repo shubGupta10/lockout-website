@@ -65,7 +65,7 @@ export const fetchReleaseData = async () => {
 
 export const fetchAllRelease = async () => {
     try {
-        const response = await fetch("https://api.github.com/repos/shubGupta10/focus-app/releases?per_page=10", {
+        const response = await fetch("https://api.github.com/repos/shubGupta10/focus-app/releases?per_page=30", {
             headers: {
                 "Accept": "application/vnd.github+json",
                 "User-Agent": "Lockout-Web"
@@ -77,8 +77,11 @@ export const fetchAllRelease = async () => {
         }
 
         const releases = await response.json();
-        return releases
+        return Array.isArray(releases)
+            ? releases.filter((release: any) => !release?.draft && !release?.prerelease)
+            : [];
     } catch (error) {
         console.error("Failed to fetch releases:", error);
+        return [];
     }
 }
