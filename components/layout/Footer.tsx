@@ -3,18 +3,33 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import Image from "next/image";
-import { useLongPress } from "use-long-press";
+import { useRef } from "react";
 import { useRouter } from "next/navigation";
+
+const ADMIN_TAP_COUNT = 5;
+const ADMIN_TAP_RESET_MS = 1000;
 
 export default function Footer() {
 
   const router = useRouter();
-  const click = useLongPress(() => {
-    router.push("/admin/feedback");
-  }, {
-    threshold: 1200,
-    cancelOnMovement: true
-  })
+  const tapCountRef = useRef(0);
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleSecretTap = () => {
+    if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+
+    tapCountRef.current += 1;
+
+    if (tapCountRef.current >= ADMIN_TAP_COUNT) {
+      tapCountRef.current = 0;
+      router.push("/admin/feedback");
+      return;
+    }
+
+    resetTimerRef.current = setTimeout(() => {
+      tapCountRef.current = 0;
+    }, ADMIN_TAP_RESET_MS);
+  };
 
   return (
     <footer className="w-full bg-background">
@@ -59,7 +74,14 @@ export default function Footer() {
       <div className="w-full border-t border-border">
         <div className="w-full max-w-7xl mx-auto px-6 md:px-8 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-[13px] text-muted-foreground font-medium">
-            &copy; {new Date().getFullYear()} <span {...click()} className="cursor-pointer" >Lockout</span> App
+            &copy;{" "}
+            <span
+              onClick={handleSecretTap}
+              className="cursor-pointer select-none [-webkit-touch-callout:none]"
+            >
+              {new Date().getFullYear()}
+            </span>{" "}
+            Lockout App
           </p>
           <p className="text-[13px] text-muted-foreground">
             Open Source under GNU GPL-3.0 License
